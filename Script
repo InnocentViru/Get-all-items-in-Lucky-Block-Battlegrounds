@@ -1,0 +1,30 @@
+local players = game:GetService("Players")
+local player = players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "TestGui"
+screenGui.Parent = playerGui
+
+local textButton = Instance.new("TextButton")
+textButton.Name = "TestTextButton"
+
+textButton.Parent = screenGui
+textButton.Size = UDim2.new(0, 200, 0, 50)
+textButton.Position = UDim2.new(0.5, -100, 0.5, -25) 
+textButton.BackgroundColor3 = Color3.new(0, 0, 0)
+textButton.Draggable = true
+
+textButton.Text = "Get items"
+textButton.TextColor3 = Color3.new(255, 255, 255)
+textButton.TextScaled = true
+textButton.Font = Enum.Font.SourceSansBold
+textButton.BorderColor3 = Color3.new(0, 0, 0)
+textButton.BorderSizePixel = 5
+textButton.MouseButton1Click:Connect(function()
+for i = 1, 75 do
+    -- Your code here
+    game:GetService("ReplicatedStorage").SpawnGalaxyBlock:FireServer()
+   end
+print("Sucess Getting The items, now enjoy killing these motherfuckers")
+end)
